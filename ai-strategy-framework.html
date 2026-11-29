@@ -540,6 +540,16 @@
                 gap: 30px;
             }
         }
+    
+        /* Mobile menu, as on contraco.de, added 2026-11-29 */
+        .nav-container { position: relative; }
+        .mnav-toggle { display: none; background: none; border: none; font-size: 1.5rem; line-height: 1; padding: 8px; cursor: pointer; color: var(--deep-charcoal); }
+        @media (max-width: 768px) {
+            .mnav-toggle { display: block; }
+            .nav-menu { display: none !important; }
+            body.mnav-open .nav-menu { display: flex !important; flex-direction: column; align-items: flex-start; gap: 16px; position: absolute; top: 100%; left: 0; right: 0; margin: 0; padding: 20px 24px; list-style: none; background: var(--warm-white, white); box-shadow: 0 8px 30px rgba(0,0,0,0.08); z-index: 1001; }
+            body.mnav-open .nav-menu ul { display: flex !important; flex-direction: column; gap: 16px; margin: 0; padding: 0; }
+        }
     </style>
 <script type="application/ld+json">
 {
@@ -595,6 +605,17 @@
                     <span class="logo-fallback">contraco</span>
                 </a>
                 <div style="display: flex; align-items: center;">
+                    <button class="mnav-toggle" type="button" aria-label="Меню" aria-expanded="false" onclick="toggleMenu()">☰</button>
+                    <script>
+                        function toggleMenu() {
+                            var open = document.body.classList.toggle('mnav-open');
+                            var b = document.querySelector('.mnav-toggle');
+                            if (b) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+                        }
+                        document.addEventListener('click', function (e) {
+                            if (e.target.closest && e.target.closest('.nav-menu a')) { document.body.classList.remove('mnav-open'); }
+                        });
+                    </script>
                     <ul class="nav-menu">
                         <li><a href="https://contraco.ru/" class="nav-link">Главная</a></li>
                         <li><a href="https://contraco.ru/#services" class="nav-link">Услуги</a></li>
