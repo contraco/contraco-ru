@@ -861,5 +861,32 @@
         </div>
  </div>
  </footer>
+<script>
+    window.addEventListener('scroll', function() {
+        const bar = document.querySelector('.header') || document.querySelector('.navbar') || document.querySelector('nav');
+        if (!bar) return;
+        bar.style.boxShadow = window.scrollY > 50 ? '0 2px 20px rgba(0, 0, 0, 0.1)' : '0 2px 10px rgba(0, 0, 0, 0.05)';
+    });
+</script>
+<script>
+    (function() {
+        const logo = document.getElementById('site-logo');
+        if (!logo) return;
+        const img = logo.querySelector('img');
+        if (!img) return;
+        let retryCount = 0;
+        const maxRetries = 2;
+        function retryLoadLogo() {
+            retryCount++;
+            if (retryCount <= maxRetries) {
+                img.src = img.src.split('?')[0] + '?retry=' + retryCount;
+            } else {
+                logo.classList.add('logo-failed');
+            }
+        }
+        img.addEventListener('error', retryLoadLogo);
+        img.addEventListener('load', function() { logo.classList.remove('logo-failed'); });
+    })();
+</script>
 </body>
 </html>
