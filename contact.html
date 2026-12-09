@@ -563,6 +563,21 @@
             body.mnav-open .nav-menu ul, .nav-menu.active ul { display: flex !important; flex-direction: column; gap: 16px; margin: 0; padding: 0; }
         }
     </style>
+    <style>
+        /* Layout fixes, 2026-12-09. Header fits on one row from 360 px, as on contraco.de and contraco.net; long words in headings wrap on phones. */
+        @media (max-width: 480px) {
+            .nav-container, .header-content { padding-left: 12px; padding-right: 12px; }
+            .logo { margin-left: 0; }
+            .logo img { height: 44px; width: auto; }
+            .language-switcher, .lang-switcher { margin-left: 6px; gap: 2px; }
+            .lang-link { padding: 4px 5px; }
+            :where(h1, h2, h3, h4) { overflow-wrap: break-word; hyphens: auto; }
+        }
+        @media (max-width: 768px) {
+            .nav-menu.active { align-items: flex-start; }
+            .nav-menu.active ul { flex-direction: column; gap: 16px; margin: 0; padding: 0; }
+        }
+    </style>
 </head>
 <body>
     <!-- Navigation -->
