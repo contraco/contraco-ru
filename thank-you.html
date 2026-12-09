@@ -522,6 +522,16 @@
     }
 }
 </script>
+    <style>
+        /* Tablet menu, 2026-12-09. From 769 to 1099 px the main menu folds into the menu button, as below 769 px; Frank's ruling of 2026-12-09. */
+        @media (min-width: 1100px) { .nav-menu .nav-link { white-space: nowrap; } }
+        @media (min-width: 769px) and (max-width: 1099px) {
+            .mnav-toggle, .menu-toggle { display: block !important; }
+            .nav-menu { display: none !important; }
+            body.mnav-open .nav-menu, .nav-menu.active { display: flex !important; flex-direction: column; align-items: flex-start; gap: 16px; position: absolute; top: 100%; left: 0; right: 0; margin: 0; padding: 20px 24px; list-style: none; background: var(--warm-white); box-shadow: 0 8px 30px rgba(0,0,0,0.08); z-index: 1001; }
+            body.mnav-open .nav-menu ul, .nav-menu.active ul { display: flex !important; flex-direction: column; gap: 16px; margin: 0; padding: 0; }
+        }
+    </style>
 </head>
 <body>
     <!-- Navigation -->
